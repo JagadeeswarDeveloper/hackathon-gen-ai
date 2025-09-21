@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Travel Dashboard - TripCraft AI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Your personal travel command center. Manage trips, track bookings, and discover insights from your AI travel companion." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftripcraft1560back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-primary mr-2" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 2L20.5 10.5L30 12L22 20L24 30L16 25L8 30L10 20L2 12L11.5 10.5L16 2Z"/>
+                        <circle cx="16" cy="16" r="3" fill="white"/>
+                    </svg>
+                    <span class="text-xl font-bold text-primary">TripCraft AI</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage_ai_travel_platform.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="ai_trip_generator.html" class="text-text-secondary hover:text-primary transition-colors">AI Generator</a>
+                    <a href="interactive_itinerary_builder.html" class="text-text-secondary hover:text-primary transition-colors">Itinerary Builder</a>
+                    <a href="destination_explorer.html" class="text-text-secondary hover:text-primary transition-colors">Destinations</a>
+                    <a href="personal_travel_dashboard.html" class="text-primary font-medium">Dashboard</a>
+                    <a href="ai_travel_assistant.html" class="text-text-secondary hover:text-primary transition-colors">AI Assistant</a>
+                </div>
+
+                <!-- User Profile -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="p-2 text-text-secondary hover:text-primary transition-colors" id="notifications-btn">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Sarah Johnson" class="w-8 h-8 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                        <span class="text-sm font-medium text-text-primary">Sarah</span>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2" id="mobile-menu-btn">
+                    <svg class="h-6 w-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+                <a href="homepage_ai_travel_platform.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Home</a>
+                <a href="ai_trip_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary">AI Generator</a>
+                <a href="interactive_itinerary_builder.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Itinerary Builder</a>
+                <a href="destination_explorer.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Destinations</a>
+                <a href="personal_travel_dashboard.html" class="block px-3 py-2 text-primary font-medium">Dashboard</a>
+                <a href="ai_travel_assistant.html" class="block px-3 py-2 text-text-secondary hover:text-primary">AI Assistant</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="bg-gradient-to-br from-primary-50 to-accent-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-text-primary mb-2">
+                        Welcome back, Sarah! ✈️
+                    </h1>
+                    <p class="text-xl text-text-secondary">
+                        Your next adventure to Tokyo starts in 12 days
+                    </p>
+                </div>
+                <div class="mt-4 md:mt-0 flex space-x-4">
+                    <a href="ai_trip_generator.html" class="btn-primary">
+                        Plan New Trip
+                    </a>
+                    <button class="btn-secondary" onclick="toggleQuickActions()">
+                        Quick Actions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white rounded-xl p-4 shadow-custom">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-primary-100 rounded-lg mr-3">
+                            <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-text-primary">23</div>
+                            <div class="text-sm text-text-secondary">Countries Visited</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 shadow-custom">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-success-100 rounded-lg mr-3">
+                            <svg class="h-6 w-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-text-primary">$3,247</div>
+                            <div class="text-sm text-text-secondary">Money Saved</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 shadow-custom">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-accent-100 rounded-lg mr-3">
+                            <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-text-primary">47</div>
+                            <div class="text-sm text-text-secondary">Trips Completed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 shadow-custom">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-secondary-100 rounded-lg mr-3">
+                            <svg class="h-6 w-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-text-primary">2.1t</div>
+                            <div class="text-sm text-text-secondary">CO₂ Offset</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Left Column - Trips & Bookings -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Upcoming Trips -->
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold text-text-primary">Upcoming Trips</h2>
+                            <button class="text-primary hover:text-primary-600 font-medium">View All</button>
+                        </div>
+
+                        <!-- Trip Card - Tokyo -->
+                        <div class="bg-white rounded-xl shadow-custom overflow-hidden mb-6">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=2894&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Tokyo Skyline" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/2506923/pexels-photo-2506923.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    12 days to go
+                                </div>
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
+                                    <svg class="h-5 w-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="text-xl font-bold text-text-primary mb-1">Tokyo Culinary Adventure</h3>
+                                        <p class="text-text-secondary">Oct 2-9, 2025 • 7 days</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-2xl font-bold text-primary">$1,890</div>
+                                        <div class="text-sm text-success">Saved $347</div>
+                                    </div>
+                                </div>
+
+                                <!-- Progress Bar -->
+                                <div class="mb-4">
+                                    <div class="flex justify-between text-sm text-text-secondary mb-2">
+                                        <span>Trip Progress</span>
+                                        <span>85% Complete</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Booking Status -->
+                                <div class="grid grid-cols-3 gap-4 mb-4">
+                                    <div class="text-center">
+                                        <div class="flex items-center justify-center mb-1">
+                                            <svg class="h-4 w-4 text-success mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                            </svg>
+                                            <span class="text-xs text-success font-medium">Flight</span>
+                                        </div>
+                                        <div class="text-xs text-text-secondary">Confirmed</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="flex items-center justify-center mb-1">
+                                            <svg class="h-4 w-4 text-success mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                            </svg>
+                                            <span class="text-xs text-success font-medium">Hotel</span>
+                                        </div>
+                                        <div class="text-xs text-text-secondary">Confirmed</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="flex items-center justify-center mb-1">
+                                            <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                                            </svg>
+                                            <span class="text-xs text-warning font-medium">Activities</span>
+                                        </div>
+                                        <div class="text-xs text-text-secondary">3 Pending</div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="flex space-x-3">
+                                    <button class="flex-1 btn-primary text-sm py-2">View Itinerary</button>
+                                    <button class="flex-1 btn-secondary text-sm py-2">Manage Bookings</button>
+                                    <button class="px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                                        <svg class="h-4 w-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trip Card - Paris -->
+                        <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?q=80&w=2946&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Paris Eiffel Tower" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2018/04/25/09/26/eiffel-tower-3349075_1280.jpg'; this.onerror=null;" />
+                                <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    Planning
+                                </div>
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
+                                    <svg class="h-5 w-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="text-xl font-bold text-text-primary mb-1">Romantic Paris Getaway</h3>
+                                        <p class="text-text-secondary">Dec 15-20, 2025 • 5 days</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-2xl font-bold text-text-secondary">$2,340</div>
+                                        <div class="text-sm text-text-secondary">Estimated</div>
+                                    </div>
+                                </div>
+
+                                <!-- Progress Bar -->
+                                <div class="mb-4">
+                                    <div class="flex justify-between text-sm text-text-secondary mb-2">
+                                        <span>Trip Progress</span>
+                                        <span>35% Complete</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-accent h-2 rounded-full" style="width: 35%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="flex space-x-3">
+                                    <button class="flex-1 btn-primary text-sm py-2">Continue Planning</button>
+                                    <button class="flex-1 btn-secondary text-sm py-2">AI Suggestions</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-text-primary mb-6">Recent Activity</h2>
+                        <div class="bg-white rounded-xl shadow-custom p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="p-2 bg-success-100 rounded-full">
+                                        <svg class="h-4 w-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-text-primary font-medium">Flight to Tokyo confirmed</p>
+                                        <p class="text-sm text-text-secondary">Your flight JL005 has been confirmed. Check-in opens 24 hours before departure.</p>
+                                        <p class="text-xs text-text-secondary mt-1">2 hours ago</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4">
+                                    <div class="p-2 bg-accent-100 rounded-full">
+                                        <svg class="h-4 w-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-text-primary font-medium">AI found better hotel deal</p>
+                                        <p class="text-sm text-text-secondary">We found a 4-star hotel in Shibuya for $89/night (was $127). Would you like to upgrade?</p>
+                                        <p class="text-xs text-text-secondary mt-1">5 hours ago</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4">
+                                    <div class="p-2 bg-primary-100 rounded-full">
+                                        <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-text-primary font-medium">Paris trip planning started</p>
+                                        <p class="text-sm text-text-secondary">AI has generated your initial itinerary based on your preferences for romantic experiences.</p>
+                                        <p class="text-xs text-text-secondary mt-1">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - AI Insights & Quick Actions -->
+                <div class="space-y-8">
+                    <!-- AI Travel Insights -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-text-primary mb-6">AI Travel Insights</h2>
+                        <div class="bg-gradient-to-br from-primary-50 to-accent-50 rounded-xl p-6 mb-6">
+                            <div class="flex items-center mb-4">
+                                <div class="p-2 bg-primary rounded-full mr-3">
+                                    <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-lg font-semibold text-text-primary">Your Travel Personality</h3>
+                            </div>
+                            <p class="text-text-secondary mb-4">
+                                You've been exploring more <span class="font-semibold text-primary">cultural activities</span> lately! 
+                                Your interest in food experiences has increased by 40% this year.
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-text-secondary">Food & Dining</span>
+                                    <div class="flex items-center">
+                                        <div class="w-20 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div class="bg-accent h-2 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                        <span class="text-sm font-medium text-text-primary">85%</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-text-secondary">Culture & Arts</span>
+                                    <div class="flex items-center">
+                                        <div class="w-20 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 72%"></div>
+                                        </div>
+                                        <span class="text-sm font-medium text-text-primary">72%</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-text-secondary">Adventure</span>
+                                    <div class="flex items-center">
+                                        <div class="w-20 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div class="bg-success h-2 rounded-full" style="width: 58%"></div>
+                                        </div>
+                                        <span class="text-sm font-medium text-text-primary">58%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Recommendations -->
+                        <div class="bg-white rounded-xl shadow-custom p-6">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">Personalized Recommendations</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="p-1 bg-accent-100 rounded-full">
+                                        <svg class="h-4 w-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-text-primary">Best time to book flights to Paris</p>
+                                        <p class="text-xs text-text-secondary">Prices typically drop 15% in the next 2 weeks for December travel</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="p-1 bg-primary-100 rounded-full">
+                                        <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-text-primary">Hidden gem in Tokyo</p>
+                                        <p class="text-xs text-text-secondary">Based on your food interests, try Tsuta - Michelin starred ramen shop</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="p-1 bg-success-100 rounded-full">
+                                        <svg class="h-4 w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-text-primary">Budget optimization tip</p>
+                                        <p class="text-xs text-text-secondary">Switch to JR Pass for Tokyo - save $89 on transportation</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Travel Documents -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-text-primary mb-6">Travel Documents</h2>
+                        <div class="bg-white rounded-xl shadow-custom p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-success-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <svg class="h-5 w-5 text-success mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                        <div>
+                                            <p class="font-medium text-text-primary">Passport</p>
+                                            <p class="text-sm text-text-secondary">Valid until Mar 2028</p>
+                                        </div>
+                                    </div>
+                                    <svg class="h-5 w-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                    </svg>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-warning-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <svg class="h-5 w-5 text-warning mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                        </svg>
+                                        <div>
+                                            <p class="font-medium text-text-primary">Travel Insurance</p>
+                                            <p class="text-sm text-text-secondary">Expires in 45 days</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-warning hover:text-warning-600 font-medium text-sm">Renew</button>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <svg class="h-5 w-5 text-text-secondary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                        </svg>
+                                        <div>
+                                            <p class="font-medium text-text-primary">Emergency Contacts</p>
+                                            <p class="text-sm text-text-secondary">3 contacts saved</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-primary hover:text-primary-600 font-medium text-sm">Edit</button>
+                                </div>
+                            </div>
+
+                            <button class="w-full mt-4 py-2 border border-gray-300 rounded-lg text-text-secondary hover:bg-gray-50 transition-colors">
+                                + Add Document
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div id="quick-actions" class="hidden">
+                        <h2 class="text-2xl font-bold text-text-primary mb-6">Quick Actions</h2>
+                        <div class="bg-white rounded-xl shadow-custom p-6">
+                            <div class="grid grid-cols-2 gap-4">
+                                <button class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-center">
+                                    <svg class="h-6 w-6 text-primary mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-text-primary">New Trip</span>
+                                </button>
+                                <button class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-center">
+                                    <svg class="h-6 w-6 text-accent mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 0V6a2 2 0 012-2h4a2 2 0 012 2v1m-6 0h8m-9 0v10a2 2 0 002 2h8a2 2 0 002-2V7H7z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-text-primary">Check-in</span>
+                                </button>
+                                <button class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-center">
+                                    <svg class="h-6 w-6 text-success mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-text-primary">Analytics</span>
+                                </button>
+                                <button class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-center">
+                                    <svg class="h-6 w-6 text-secondary mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-text-primary">Settings</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-accent mr-2" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L20.5 10.5L30 12L22 20L24 30L16 25L8 30L10 20L2 12L11.5 10.5L16 2Z"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-bold">TripCraft AI</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Your intelligent travel companion that learns and adapts to create perfect personalized adventures.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="ai_trip_generator.html" class="hover:text-white transition-colors">AI Trip Generator</a></li>
+                        <li><a href="interactive_itinerary_builder.html" class="hover:text-white transition-colors">Itinerary Builder</a></li>
+                        <li><a href="destination_explorer.html" class="hover:text-white transition-colors">Destination Explorer</a></li>
+                        <li><a href="personal_travel_dashboard.html" class="hover:text-white transition-colors">Travel Dashboard</a></li>
+                        <li><a href="ai_travel_assistant.html" class="hover:text-white transition-colors">AI Assistant</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Partners</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 TripCraft AI. All rights reserved.
+                </p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <span class="text-gray-400 text-sm">Made with</span>
+                    <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-gray-400 text-sm">for travelers</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Quick actions toggle
+        function toggleQuickActions() {
+            const quickActions = document.getElementById('quick-actions');
+            quickActions.classList.toggle('hidden');
+        }
+
+        // Notifications dropdown (placeholder)
+        document.getElementById('notifications-btn').addEventListener('click', function() {
+            // Placeholder for notifications dropdown
+            console.log('Notifications clicked');
+        });
+
+        // Simulate real-time updates
+        function updateTripProgress() {
+            // This would typically connect to a real API
+            const progressBars = document.querySelectorAll('[style*="width:"]');
+            progressBars.forEach(bar => {
+                // Simulate small progress updates
+                const currentWidth = parseInt(bar.style.width);
+                if (currentWidth < 100 && Math.random() > 0.8) {
+                    bar.style.width = Math.min(currentWidth + 1, 100) + '%';
+                }
+            });
+        }
+
+        // Update progress every 30 seconds (for demo purposes)
+        setInterval(updateTripProgress, 30000);
+
+        // Animate counters on page load
+        function animateCounters() {
+            const counters = document.querySelectorAll('.text-2xl.font-bold');
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                if (target.includes('$')) {
+                    // Handle currency values
+                    const value = parseInt(target.replace(/[$,]/g, ''));
+                    animateValue(counter, 0, value, 2000, '$');
+                } else if (target.includes('t')) {
+                    // Handle CO2 values
+                    const value = parseFloat(target.replace('t', ''));
+                    animateValue(counter, 0, value, 2000, 't', true);
+                } else if (!isNaN(parseInt(target))) {
+                    // Handle regular numbers
+                    const value = parseInt(target);
+                    animateValue(counter, 0, value, 2000);
+                }
+            });
+        }
+
+        function animateValue(element, start, end, duration, prefix = '', isDecimal = false) {
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const current = start + (end - start) * progress;
+                const value = isDecimal ? current.toFixed(1) : Math.floor(current);
+                
+                element.textContent = prefix + (prefix === '$' ? value.toLocaleString() : value) + (isDecimal ? 't' : '');
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            
+            requestAnimationFrame(update);
+        }
+
+        // Start counter animation when page loads
+        window.addEventListener('load', animateCounters);
+
+        // Simulate booking status updates
+        function simulateBookingUpdates() {
+            const statusElements = document.querySelectorAll('.text-xs.text-text-secondary');
+            const statuses = ['Confirmed', 'Pending', 'Processing', 'Updated'];
+            
+            statusElements.forEach(element => {
+                if (element.textContent.includes('Pending') && Math.random() > 0.9) {
+                    element.textContent = 'Confirmed';
+                    element.parentElement.querySelector('svg').classList.remove('text-warning');
+                    element.parentElement.querySelector('svg').classList.add('text-success');
+                }
+            });
+        }
+
+        // Check for booking updates every minute
+        setInterval(simulateBookingUpdates, 60000);
+
+        // Add smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading states for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (!this.classList.contains('loading')) {
+                    const originalText = this.textContent;
+                    this.classList.add('loading');
+                    this.textContent = 'Loading...';
+                    
+                    setTimeout(() => {
+                        this.classList.remove('loading');
+                        this.textContent = originalText;
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Custom scrollbar for better UX */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        /* Smooth transitions for all interactive elements */
+        button, a, .card {
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effects for cards */
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Progress bar animation */
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Notification badge pulse */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

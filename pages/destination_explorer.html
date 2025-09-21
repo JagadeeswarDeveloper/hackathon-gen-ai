@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destination Explorer - TripCraft AI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Discover destinations with AI-curated insights, local experiences, and real-time travel intelligence. Explore the world smarter with TripCraft AI." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftripcraft1560back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-primary mr-2" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 2L20.5 10.5L30 12L22 20L24 30L16 25L8 30L10 20L2 12L11.5 10.5L16 2Z"/>
+                        <circle cx="16" cy="16" r="3" fill="white"/>
+                    </svg>
+                    <span class="text-xl font-bold text-primary">TripCraft AI</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage_ai_travel_platform.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="ai_trip_generator.html" class="text-text-secondary hover:text-primary transition-colors">AI Generator</a>
+                    <a href="interactive_itinerary_builder.html" class="text-text-secondary hover:text-primary transition-colors">Itinerary Builder</a>
+                    <a href="destination_explorer.html" class="text-primary font-medium">Destinations</a>
+                    <a href="personal_travel_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                    <a href="ai_travel_assistant.html" class="text-text-secondary hover:text-primary transition-colors">AI Assistant</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-primary hover:text-primary-600 transition-colors">Sign In</button>
+                    <button class="btn-primary">Get Started</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2" id="mobile-menu-btn">
+                    <svg class="h-6 w-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+                <a href="homepage_ai_travel_platform.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Home</a>
+                <a href="ai_trip_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary">AI Generator</a>
+                <a href="interactive_itinerary_builder.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Itinerary Builder</a>
+                <a href="destination_explorer.html" class="block px-3 py-2 text-primary font-medium">Destinations</a>
+                <a href="personal_travel_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Dashboard</a>
+                <a href="ai_travel_assistant.html" class="block px-3 py-2 text-text-secondary hover:text-primary">AI Assistant</a>
+                <div class="px-3 py-2 space-y-2">
+                    <button class="w-full text-left text-primary hover:text-primary-600">Sign In</button>
+                    <button class="w-full btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Search -->
+    <section class="relative bg-gradient-to-br from-primary-50 to-accent-50 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                <defs>
+                    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100" height="100" fill="url(#grid)" class="text-primary"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary mb-6">
+                    Discover Your Next <span class="text-gradient">Dream Destination</span>
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                    Explore the world through AI-curated insights, local experiences, and real-time intelligence. 
+                    Find hidden gems and authentic adventures tailored to your travel style.
+                </p>
+            </div>
+
+            <!-- Smart Search Bar -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" class="w-full pl-12 pr-32 py-4 text-lg border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200" placeholder="Where would you like to explore? Try 'romantic cities' or 'adventure destinations'" id="destination-search" />
+                    <button class="absolute inset-y-0 right-0 px-6 bg-accent text-white font-semibold rounded-r-2xl hover:bg-accent-600 transition-colors">
+                        Explore
+                    </button>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mt-6">
+                    <button class="filter-tag active" data-filter="all">All Destinations</button>
+                    <button class="filter-tag" data-filter="trending">Trending Now</button>
+                    <button class="filter-tag" data-filter="budget">Budget-Friendly</button>
+                    <button class="filter-tag" data-filter="luxury">Luxury</button>
+                    <button class="filter-tag" data-filter="adventure">Adventure</button>
+                    <button class="filter-tag" data-filter="culture">Culture & History</button>
+                    <button class="filter-tag" data-filter="nature">Nature & Wildlife</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                        Featured Destinations
+                    </h2>
+                    <p class="text-xl text-text-secondary">
+                        AI-curated selections based on current trends and seasonal factors
+                    </p>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="p-2 rounded-full bg-surface hover:bg-gray-200 transition-colors" onclick="scrollDestinations('left')">
+                        <svg class="h-5 w-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <button class="p-2 rounded-full bg-surface hover:bg-gray-200 transition-colors" onclick="scrollDestinations('right')">
+                        <svg class="h-5 w-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Destinations Grid -->
+            <div class="overflow-x-auto scrollbar-hide" id="destinations-carousel">
+                <div class="flex space-x-6 pb-4">
+                    <!-- Destination Card 1 - Tokyo -->
+                    <div class="flex-none w-96 bg-surface rounded-2xl overflow-hidden shadow-custom hover:shadow-custom-lg transition-all duration-300 cursor-pointer destination-card" onclick="openDestinationModal('tokyo')">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=2994&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Tokyo Japan" class="w-full h-64 object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/2506923/pexels-photo-2506923.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Trending
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
+                                <svg class="h-5 w-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm">
+                                <svg class="inline h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Tokyo, Japan
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-text-primary mb-2">Tokyo: Culinary Capital</h3>
+                            <p class="text-text-secondary mb-4">Experience the perfect blend of ancient traditions and cutting-edge innovation in the world's most dynamic city.</p>
+                            
+                            <!-- AI Insights -->
+                            <div class="bg-primary-50 rounded-lg p-4 mb-4">
+                                <div class="flex items-center mb-2">
+                                    <svg class="h-4 w-4 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-primary">AI Insight</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Best time to visit: March-May for cherry blossoms. 23% less crowded on weekdays.</p>
+                            </div>
+
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center text-sm text-text-secondary">
+                                        <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        4.9 (2,847 reviews)
+                                    </div>
+                                    <div class="text-sm text-text-secondary">
+                                        From $1,200/week
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-accent-100 text-accent-700 text-xs rounded-full">Food & Dining</span>
+                                <span class="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">Culture</span>
+                                <span class="px-2 py-1 bg-success-100 text-success-700 text-xs rounded-full">Shopping</span>
+                            </div>
+
+                            <button class="w-full btn-secondary">Explore Tokyo</button>
+                        </div>
+                    </div>
+
+                    <!-- Destination Card 2 - Santorini -->
+                    <div class="flex-none w-96 bg-surface rounded-2xl overflow-hidden shadow-custom hover:shadow-custom-lg transition-all duration-300 cursor-pointer destination-card" onclick="openDestinationModal('santorini')">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?q=80&w=2835&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Santorini Greece" class="w-full h-64 object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Romantic
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
+                                <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm">
+                                <svg class="inline h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Santorini, Greece
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-text-primary mb-2">Santorini: Sunset Paradise</h3>
+                            <p class="text-text-secondary mb-4">Iconic white-washed buildings, breathtaking sunsets, and world-class wine experiences on this volcanic island.</p>
+                            
+                            <!-- AI Insights -->
+                            <div class="bg-primary-50 rounded-lg p-4 mb-4">
+                                <div class="flex items-center mb-2">
+                                    <svg class="h-4 w-4 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-primary">AI Insight</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Optimal sunset viewing at Oia. Book restaurants 2 weeks ahead during peak season.</p>
+                            </div>
+
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center text-sm text-text-secondary">
+                                        <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        4.8 (1,923 reviews)
+                                    </div>
+                                    <div class="text-sm text-text-secondary">
+                                        From $2,100/week
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-accent-100 text-accent-700 text-xs rounded-full">Romance</span>
+                                <span class="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">Wine</span>
+                                <span class="px-2 py-1 bg-success-100 text-success-700 text-xs rounded-full">Photography</span>
+                            </div>
+
+                            <button class="w-full btn-secondary">Explore Santorini</button>
+                        </div>
+                    </div>
+
+                    <!-- Destination Card 3 - Bali -->
+                    <div class="flex-none w-96 bg-surface rounded-2xl overflow-hidden shadow-custom hover:shadow-custom-lg transition-all duration-300 cursor-pointer destination-card" onclick="openDestinationModal('bali')">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Bali Indonesia" class="w-full h-64 object-cover" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2018/01/31/12/16/architecture-3119840_1280.jpg'; this.onerror=null;" />
+                            <div class="absolute top-4 left-4 bg-success text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Wellness
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
+                                <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm">
+                                <svg class="inline h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Bali, Indonesia
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-text-primary mb-2">Bali: Wellness Sanctuary</h3>
+                            <p class="text-text-secondary mb-4">Tropical paradise offering spiritual retreats, pristine beaches, and rich cultural experiences in the heart of Indonesia.</p>
+                            
+                            <!-- AI Insights -->
+                            <div class="bg-primary-50 rounded-lg p-4 mb-4">
+                                <div class="flex items-center mb-2">
+                                    <svg class="h-4 w-4 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-primary">AI Insight</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Dry season April-October ideal. Ubud for culture, Canggu for surfing and nightlife.</p>
+                            </div>
+
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center text-sm text-text-secondary">
+                                        <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        4.7 (3,156 reviews)
+                                    </div>
+                                    <div class="text-sm text-text-secondary">
+                                        From $800/week
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-accent-100 text-accent-700 text-xs rounded-full">Wellness</span>
+                                <span class="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">Beaches</span>
+                                <span class="px-2 py-1 bg-success-100 text-success-700 text-xs rounded-full">Yoga</span>
+                            </div>
+
+                            <button class="w-full btn-secondary">Explore Bali</button>
+                        </div>
+                    </div>
+
+                    <!-- Destination Card 4 - Iceland -->
+                    <div class="flex-none w-96 bg-surface rounded-2xl overflow-hidden shadow-custom hover:shadow-custom-lg transition-all duration-300 cursor-pointer destination-card" onclick="openDestinationModal('iceland')">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1539066834862-2e0c2e2c9c8e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Iceland Northern Lights" class="w-full h-64 object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1933316/pexels-photo-1933316.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute top-4 left-4 bg-secondary text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Adventure
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
+                                <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm">
+                                <svg class="inline h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Iceland
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-text-primary mb-2">Iceland: Land of Fire & Ice</h3>
+                            <p class="text-text-secondary mb-4">Dramatic landscapes, Northern Lights, and geothermal wonders create an otherworldly adventure experience.</p>
+                            
+                            <!-- AI Insights -->
+                            <div class="bg-primary-50 rounded-lg p-4 mb-4">
+                                <div class="flex items-center mb-2">
+                                    <svg class="h-4 w-4 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-primary">AI Insight</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Northern Lights best Sept-March. Summer midnight sun perfect for Ring Road exploration.</p>
+                            </div>
+
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center text-sm text-text-secondary">
+                                        <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        4.9 (1,567 reviews)
+                                    </div>
+                                    <div class="text-sm text-text-secondary">
+                                        From $1,800/week
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-accent-100 text-accent-700 text-xs rounded-full">Adventure</span>
+                                <span class="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">Nature</span>
+                                <span class="px-2 py-1 bg-success-100 text-success-700 text-xs rounded-full">Photography</span>
+                            </div>
+
+                            <button class="w-full btn-secondary">Explore Iceland</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Experience Finder -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                    Find Your Perfect Experience
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    AI-powered recommendations based on your preferences and travel style
+                </p>
+            </div>
+
+            <!-- Experience Filters -->
+            <div class="bg-white rounded-2xl p-8 shadow-custom-lg mb-12">
+                <div class="grid md:grid-cols-4 gap-6">
+                    <!-- Budget Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Budget Range</label>
+                        <select class="input-field">
+                            <option>Any Budget</option>
+                            <option>Under $500</option>
+                            <option>$500 - $1,500</option>
+                            <option>$1,500 - $3,000</option>
+                            <option>$3,000+</option>
+                        </select>
+                    </div>
+
+                    <!-- Time Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Time of Day</label>
+                        <select class="input-field">
+                            <option>Any Time</option>
+                            <option>Morning (6AM-12PM)</option>
+                            <option>Afternoon (12PM-6PM)</option>
+                            <option>Evening (6PM-12AM)</option>
+                            <option>Night (12AM-6AM)</option>
+                        </select>
+                    </div>
+
+                    <!-- Interest Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Interests</label>
+                        <select class="input-field">
+                            <option>All Interests</option>
+                            <option>Food & Dining</option>
+                            <option>Adventure Sports</option>
+                            <option>Art & Culture</option>
+                            <option>Nature & Wildlife</option>
+                            <option>Nightlife</option>
+                        </select>
+                    </div>
+
+                    <!-- Duration Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Duration</label>
+                        <select class="input-field">
+                            <option>Any Duration</option>
+                            <option>1-2 hours</option>
+                            <option>Half day (3-5 hours)</option>
+                            <option>Full day (6+ hours)</option>
+                            <option>Multi-day</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mt-6">
+                    <button class="btn-primary px-8" onclick="findExperiences()">
+                        <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        Find Experiences
+                    </button>
+                </div>
+            </div>
+
+            <!-- Experience Results -->
+            <div class="grid md:grid-cols-3 gap-8" id="experience-results">
+                <!-- Experience Card 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom hover:shadow-custom-lg transition-shadow">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Cooking Class Experience" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/2284166/pexels-photo-2284166.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                        <div class="absolute top-3 right-3 bg-accent text-white px-2 py-1 rounded-full text-xs font-medium">
+                            Popular
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-2">Traditional Cooking Class</h3>
+                        <p class="text-text-secondary text-sm mb-3">Learn authentic local recipes from expert chefs in intimate group settings</p>
+                        
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center text-sm text-text-secondary">
+                                <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                4.8 (234)
+                            </div>
+                            <div class="text-sm font-semibold text-text-primary">$85/person</div>
+                        </div>
+
+                        <div class="flex items-center text-xs text-text-secondary mb-4">
+                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            3 hours • Morning
+                        </div>
+
+                        <button class="w-full btn-secondary text-sm py-2">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Experience Card 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom hover:shadow-custom-lg transition-shadow">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="City Walking Tour" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/12/10/17/40/prague-3010407_1280.jpg'; this.onerror=null;" />
+                        <div class="absolute top-3 right-3 bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+                            Local Guide
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-2">Hidden Gems Walking Tour</h3>
+                        <p class="text-text-secondary text-sm mb-3">Discover secret spots and local stories with passionate neighborhood guides</p>
+                        
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center text-sm text-text-secondary">
+                                <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                4.9 (156)
+                            </div>
+                            <div class="text-sm font-semibold text-text-primary">$35/person</div>
+                        </div>
+
+                        <div class="flex items-center text-xs text-text-secondary mb-4">
+                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            2.5 hours • Afternoon
+                        </div>
+
+                        <button class="w-full btn-secondary text-sm py-2">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Experience Card 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom hover:shadow-custom-lg transition-shadow">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Sunset Photography Tour" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1174732/pexels-photo-1174732.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                        <div class="absolute top-3 right-3 bg-success text-white px-2 py-1 rounded-full text-xs font-medium">
+                            Small Group
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-2">Sunset Photography Workshop</h3>
+                        <p class="text-text-secondary text-sm mb-3">Capture stunning golden hour shots with professional photography guidance</p>
+                        
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center text-sm text-text-secondary">
+                                <svg class="h-4 w-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                4.7 (89)
+                            </div>
+                            <div class="text-sm font-semibold text-text-primary">$120/person</div>
+                        </div>
+
+                        <div class="flex items-center text-xs text-text-secondary mb-4">
+                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            4 hours • Evening
+                        </div>
+
+                        <button class="w-full btn-secondary text-sm py-2">Book Experience</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather & Crowd Intelligence -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                    Smart Travel Intelligence
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    Real-time data to help you plan the perfect trip timing
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Weather Analysis -->
+                <div class="bg-surface rounded-2xl p-8 shadow-custom">
+                    <h3 class="text-2xl font-bold text-text-primary mb-6">Weather Pattern Analysis</h3>
+                    
+                    <!-- Weather Chart Placeholder -->
+                    <div class="bg-white rounded-xl p-6 mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="font-semibold text-text-primary">Tokyo Weather Forecast</h4>
+                            <select class="text-sm border border-gray-200 rounded px-3 py-1">
+                                <option>Next 7 days</option>
+                                <option>Next 30 days</option>
+                                <option>Seasonal trends</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Weather Chart SVG -->
+                        <svg class="w-full h-48" viewBox="0 0 400 200">
+                            <!-- Temperature line -->
+                            <polyline fill="none" stroke="#2E86AB" stroke-width="3" points="20,150 80,120 140,100 200,90 260,95 320,110 380,130"/>
+                            
+                            <!-- Data points -->
+                            <circle cx="20" cy="150" r="4" fill="#2E86AB"/>
+                            <circle cx="80" cy="120" r="4" fill="#2E86AB"/>
+                            <circle cx="140" cy="100" r="4" fill="#2E86AB"/>
+                            <circle cx="200" cy="90" r="4" fill="#2E86AB"/>
+                            <circle cx="260" cy="95" r="4" fill="#2E86AB"/>
+                            <circle cx="320" cy="110" r="4" fill="#2E86AB"/>
+                            <circle cx="380" cy="130" r="4" fill="#2E86AB"/>
+                            
+                            <!-- Grid lines -->
+                            <line x1="0" y1="50" x2="400" y2="50" stroke="#E5E7EB" stroke-width="1"/>
+                            <line x1="0" y1="100" x2="400" y2="100" stroke="#E5E7EB" stroke-width="1"/>
+                            <line x1="0" y1="150" x2="400" y2="150" stroke="#E5E7EB" stroke-width="1"/>
+                            
+                            <!-- Labels -->
+                            <text x="20" y="190" text-anchor="middle" class="text-xs fill-gray-500">Mon</text>
+                            <text x="80" y="190" text-anchor="middle" class="text-xs fill-gray-500">Tue</text>
+                            <text x="140" y="190" text-anchor="middle" class="text-xs fill-gray-500">Wed</text>
+                            <text x="200" y="190" text-anchor="middle" class="text-xs fill-gray-500">Thu</text>
+                            <text x="260" y="190" text-anchor="middle" class="text-xs fill-gray-500">Fri</text>
+                            <text x="320" y="190" text-anchor="middle" class="text-xs fill-gray-500">Sat</text>
+                            <text x="380" y="190" text-anchor="middle" class="text-xs fill-gray-500">Sun</text>
+                        </svg>
+                    </div>
+
+                    <!-- Weather Insights -->
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-success-50 rounded-lg">
+                            <svg class="h-5 w-5 text-success mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-success-700 font-medium">Perfect weather for outdoor activities this week</span>
+                        </div>
+                        <div class="flex items-center p-4 bg-warning-50 rounded-lg">
+                            <svg class="h-5 w-5 text-warning mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                            </svg>
+                            <span class="text-warning-700 font-medium">Light rain expected Thursday - indoor activities recommended</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crowd Level Predictions -->
+                <div class="bg-surface rounded-2xl p-8 shadow-custom">
+                    <h3 class="text-2xl font-bold text-text-primary mb-6">Crowd Level Predictions</h3>
+                    
+                    <!-- Popular Attractions -->
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-medium text-text-primary">Senso-ji Temple</h4>
+                                <span class="text-sm text-success-600 font-medium">Low crowds</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-success h-2 rounded-full" style="width: 25%"></div>
+                            </div>
+                            <p class="text-xs text-text-secondary mt-1">Best time: 7-9 AM</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-medium text-text-primary">Shibuya Crossing</h4>
+                                <span class="text-sm text-warning-600 font-medium">Moderate crowds</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-warning h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                            <p class="text-xs text-text-secondary mt-1">Best time: 10-11 AM</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-medium text-text-primary">Tokyo Skytree</h4>
+                                <span class="text-sm text-error-600 font-medium">High crowds</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-error h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                            <p class="text-xs text-text-secondary mt-1">Best time: Early morning or late evening</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendation -->
+                    <div class="bg-primary-50 rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <svg class="h-4 w-4 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span class="text-sm font-medium text-primary">AI Recommendation</span>
+                        </div>
+                        <p class="text-sm text-text-secondary">Visit Senso-ji Temple early morning, then head to Shibuya around 10 AM. Save Tokyo Skytree for sunset viewing to avoid peak crowds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Local Insights -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                    Community Insights & Local Tips
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    Real experiences from verified travelers and local experts
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Recent Visitor Photos -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-bold text-text-primary mb-6">Recent Visitor Photos</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="relative group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Tokyo Street Food" class="w-full h-32 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="text-white text-center">
+                                    <p class="text-sm font-medium">Street Food Tour</p>
+                                    <p class="text-xs">@sarah_travels</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Santorini Sunset" class="w-full h-32 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="text-white text-center">
+                                    <p class="text-sm font-medium">Oia Sunset</p>
+                                    <p class="text-xs">@mike_photos</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Bali Rice Terraces" class="w-full h-32 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2018/01/31/12/16/architecture-3119840_1280.jpg'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="text-white text-center">
+                                    <p class="text-sm font-medium">Rice Terraces</p>
+                                    <p class="text-xs">@emma_wanderlust</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1539066834862-2e0c2e2c9c8e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Iceland Northern Lights" class="w-full h-32 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1933316/pexels-photo-1933316.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="text-white text-center">
+                                    <p class="text-sm font-medium">Northern Lights</p>
+                                    <p class="text-xs">@alex_adventure</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Paris Architecture" class="w-full h-32 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/12/10/17/40/prague-3010407_1280.jpg'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="text-white text-center">
+                                    <p class="text-sm font-medium">Paris Streets</p>
+                                    <p class="text-xs">@lisa_captures</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Local Market" class="w-full h-32 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pexels.com/photos/2284166/pexels-photo-2284166.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="text-white text-center">
+                                    <p class="text-sm font-medium">Local Market</p>
+                                    <p class="text-xs">@david_foodie</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Tips -->
+                <div>
+                    <h3 class="text-xl font-bold text-text-primary mb-6">Real-time Tips</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 shadow-custom">
+                            <div class="flex items-start">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Sarah" class="w-10 h-10 rounded-full object-cover mr-3" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-1">
+                                        <h4 class="font-medium text-text-primary text-sm">Sarah J.</h4>
+                                        <span class="text-xs text-text-secondary ml-2">2 hours ago</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">The cherry blossoms at Ueno Park are at peak bloom right now! Get there early to avoid crowds.</p>
+                                    <div class="flex items-center mt-2">
+                                        <svg class="h-4 w-4 text-success mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                        </svg>
+                                        <span class="text-xs text-success-600">Verified traveler</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 shadow-custom">
+                            <div class="flex items-start">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Mike" class="w-10 h-10 rounded-full object-cover mr-3" loading="lazy" onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-1">
+                                        <h4 class="font-medium text-text-primary text-sm">Mike C.</h4>
+                                        <span class="text-xs text-text-secondary ml-2">5 hours ago</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Pro tip: Download the JR Pass app before arriving in Tokyo. Makes train navigation so much easier!</p>
+                                    <div class="flex items-center mt-2">
+                                        <svg class="h-4 w-4 text-primary mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                        </svg>
+                                        <span class="text-xs text-primary-600">Local expert</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 shadow-custom">
+                            <div class="flex items-start">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Emma" class="w-10 h-10 rounded-full object-cover mr-3" loading="lazy" onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-1">
+                                        <h4 class="font-medium text-text-primary text-sm">Emma R.</h4>
+                                        <span class="text-xs text-text-secondary ml-2">1 day ago</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">The ramen shop in Shibuya's basement level (B2) is incredible and has no wait time compared to the famous ones!</p>
+                                    <div class="flex items-center mt-2">
+                                        <svg class="h-4 w-4 text-accent mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                        </svg>
+                                        <span class="text-xs text-accent-600">Food blogger</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability & Cultural Tips -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                    Travel Responsibly
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    Cultural etiquette and sustainability tips for mindful exploration
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Cultural Etiquette -->
+                <div class="bg-surface rounded-2xl p-8 shadow-custom">
+                    <div class="flex items-center mb-6">
+                        <svg class="h-8 w-8 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"/>
+                        </svg>
+                        <h3 class="text-2xl font-bold text-text-primary">Cultural Etiquette</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <span class="text-primary font-semibold text-sm">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Greeting Customs</h4>
+                                <p class="text-text-secondary text-sm">Bow slightly when meeting someone in Japan. The depth of the bow indicates respect level.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <span class="text-primary font-semibold text-sm">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Dining Etiquette</h4>
+                                <p class="text-text-secondary text-sm">Never stick chopsticks upright in rice - it's associated with funeral rituals. Slurping noodles is actually encouraged!</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <span class="text-primary font-semibold text-sm">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Temple Visits</h4>
+                                <p class="text-text-secondary text-sm">Remove shoes before entering temple buildings. Dress modestly and speak quietly out of respect.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <span class="text-primary font-semibold text-sm">4</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Public Transportation</h4>
+                                <p class="text-text-secondary text-sm">Keep conversations quiet on trains. Offer priority seats to elderly, pregnant, or disabled passengers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sustainability Tips -->
+                <div class="bg-surface rounded-2xl p-8 shadow-custom">
+                    <div class="flex items-center mb-6">
+                        <svg class="h-8 w-8 text-success mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                        <h3 class="text-2xl font-bold text-text-primary">Sustainable Travel</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="h-4 w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Local Transportation</h4>
+                                <p class="text-text-secondary text-sm">Use Japan's excellent public transport system. It's efficient, clean, and reduces your carbon footprint.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="h-4 w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Support Local Businesses</h4>
+                                <p class="text-text-secondary text-sm">Choose family-run restaurants and local artisans. Your spending directly benefits the community.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="h-4 w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Waste Reduction</h4>
+                                <p class="text-text-secondary text-sm">Carry a reusable water bottle and shopping bag. Japan has excellent tap water and strict recycling practices.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="h-4 w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary mb-2">Respect Nature</h4>
+                                <p class="text-text-secondary text-sm">Stay on designated paths in parks and gardens. Don't pick flowers or disturb wildlife in natural areas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-accent-50 to-primary-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-6">
+                Ready to Start Your Adventure?
+            </h2>
+            <p class="text-xl text-text-secondary mb-8">
+                Let our AI create the perfect itinerary for your dream destination
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="ai_trip_generator.html" class="btn-primary text-lg px-8 py-4">
+                    Plan My Trip with AI
+                </a>
+                <a href="interactive_itinerary_builder.html" class="btn-secondary text-lg px-8 py-4">
+                    Build Custom Itinerary
+                </a>
+            </div>
+
+            <div class="text-sm text-text-secondary">
+                Join 12,847+ travelers who've discovered smarter trip planning
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-accent mr-2" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L20.5 10.5L30 12L22 20L24 30L16 25L8 30L10 20L2 12L11.5 10.5L16 2Z"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-bold">TripCraft AI</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Your intelligent travel companion that learns and adapts to create perfect personalized adventures.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="ai_trip_generator.html" class="hover:text-white transition-colors">AI Trip Generator</a></li>
+                        <li><a href="interactive_itinerary_builder.html" class="hover:text-white transition-colors">Itinerary Builder</a></li>
+                        <li><a href="destination_explorer.html" class="hover:text-white transition-colors">Destination Explorer</a></li>
+                        <li><a href="personal_travel_dashboard.html" class="hover:text-white transition-colors">Travel Dashboard</a></li>
+                        <li><a href="ai_travel_assistant.html" class="hover:text-white transition-colors">AI Assistant</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Partners</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 TripCraft AI. All rights reserved.
+                </p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <span class="text-gray-400 text-sm">Made with</span>
+                    <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-gray-400 text-sm">for travelers</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Destination Modal (Hidden by default) -->
+    <div id="destination-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="relative">
+                    <button class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm rounded-full p-2 hover:bg-white transition-colors" onclick="closeDestinationModal()">
+                        <svg class="h-6 w-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                    <div id="modal-content">
+                        <!-- Dynamic content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filter tags functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterTags = document.querySelectorAll('.filter-tag');
+            
+            filterTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    // Remove active class from all tags
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tag
+                    this.classList.add('active');
+                    
+                    // Here you would typically filter the destinations
+                    // For demo purposes, we'll just show an alert
+                    const filter = this.dataset.filter;
+                    console.log('Filtering by:', filter);
+                });
+            });
+        });
+
+        // Destinations carousel scroll
+        function scrollDestinations(direction) {
+            const carousel = document.getElementById('destinations-carousel');
+            const scrollAmount = 400; // Width of one card plus gap
+            
+            if (direction === 'left') {
+                carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Experience finder
+        function findExperiences() {
+            // In a real app, this would make an API call
+            console.log('Finding experiences with current filters...');
+            
+            // Show loading state
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<svg class="inline h-5 w-5 mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>Searching...';
+            
+            // Simulate API call
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                // Scroll to results
+                document.getElementById('experience-results').scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        }
+
+        // Destination modal functionality
+        function openDestinationModal(destination) {
+            const modal = document.getElementById('destination-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            // Sample content for different destinations
+            const destinationData = {
+                tokyo: {
+                    title: 'Tokyo: Culinary Capital',
+                    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=2994&auto=format&fit=crop&ixlib=rb-4.0.3',
+                    description: 'Experience the perfect blend of ancient traditions and cutting-edge innovation in the world\'s most dynamic city.',
+                    highlights: ['Tsukiji Fish Market', 'Senso-ji Temple', 'Shibuya Crossing', 'Tokyo Skytree'],
+                    bestTime: 'March-May for cherry blossoms',
+                    budget: 'From $1,200/week'
+                },
+                santorini: {
+                    title: 'Santorini: Sunset Paradise',
+                    image: 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?q=80&w=2835&auto=format&fit=crop&ixlib=rb-4.0.3',
+                    description: 'Iconic white-washed buildings, breathtaking sunsets, and world-class wine experiences on this volcanic island.',
+                    highlights: ['Oia Sunset', 'Wine Tasting', 'Red Beach', 'Fira Town'],
+                    bestTime: 'April-October for warm weather',
+                    budget: 'From $2,100/week'
+                },
+                bali: {
+                    title: 'Bali: Wellness Sanctuary',
+                    image: 'https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3',
+                    description: 'Tropical paradise offering spiritual retreats, pristine beaches, and rich cultural experiences.',
+                    highlights: ['Ubud Rice Terraces', 'Yoga Retreats', 'Beach Clubs', 'Temple Tours'],
+                    bestTime: 'April-October dry season',
+                    budget: 'From $800/week'
+                },
+                iceland: {
+                    title: 'Iceland: Land of Fire & Ice',
+                    image: 'https://images.unsplash.com/photo-1539066834862-2e0c2e2c9c8e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3',
+                    description: 'Dramatic landscapes, Northern Lights, and geothermal wonders create an otherworldly adventure experience.',
+                    highlights: ['Northern Lights', 'Blue Lagoon', 'Ring Road', 'Geysir'],
+                    bestTime: 'September-March for Northern Lights',
+                    budget: 'From $1,800/week'
+                }
+            };
+            
+            const data = destinationData[destination];
+            
+            modalContent.innerHTML = `
+                <img src="${data.image}" alt="${data.title}" class="w-full h-64 md:h-80 object-cover">
+                <div class="p-8">
+                    <h2 class="text-3xl font-bold text-text-primary mb-4">${data.title}</h2>
+                    <p class="text-lg text-text-secondary mb-6">${data.description}</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-4">Top Highlights</h3>
+                            <ul class="space-y-2">
+                                ${data.highlights.map(highlight => `<li class="flex items-center text-text-secondary"><svg class="h-4 w-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>${highlight}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-4">Travel Info</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center text-text-secondary">
+                                    <svg class="h-4 w-4 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    Best Time: ${data.bestTime}
+                                </div>
+                                <div class="flex items-center text-text-secondary">
+                                    <svg class="h-4 w-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                                    </svg>
+                                    Budget: ${data.budget}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="btn-primary flex-1">Plan Trip to ${data.title.split(':')[0]}</button>
+                        <button class="btn-secondary flex-1">Save to Wishlist</button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDestinationModal() {
+            const modal = document.getElementById('destination-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('destination-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDestinationModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeDestinationModal();
+            }
+        });
+
+        // Search functionality
+        document.getElementById('destination-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value;
+                console.log('Searching for:', searchTerm);
+                // In a real app, this would trigger a search API call
+            }
+        });
+    </script>
+
+    <style>
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* .filter-tag: Use Tailwind utility classes in HTML class attributes. */
+
+        /* .filter-tag.active: Use Tailwind utility classes in HTML class attributes. */
+
+        /* .destination-card: Use Tailwind utility classes in HTML class attributes. */
+
+        /* .destination-card:hover: Use Tailwind utility classes in HTML class attributes. */
+
+        /* Modal animations */
+        #destination-modal {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        #destination-modal .bg-white {
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

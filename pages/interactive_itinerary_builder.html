@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Itinerary Builder - TripCraft AI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Build your perfect trip with our visual drag-and-drop itinerary builder. Collaborative planning with real-time updates and smart scheduling." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftripcraft1560back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-primary mr-2" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 2L20.5 10.5L30 12L22 20L24 30L16 25L8 30L10 20L2 12L11.5 10.5L16 2Z"/>
+                        <circle cx="16" cy="16" r="3" fill="white"/>
+                    </svg>
+                    <span class="text-xl font-bold text-primary">TripCraft AI</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage_ai_travel_platform.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="ai_trip_generator.html" class="text-text-secondary hover:text-primary transition-colors">AI Generator</a>
+                    <a href="interactive_itinerary_builder.html" class="text-primary font-medium">Itinerary Builder</a>
+                    <a href="destination_explorer.html" class="text-text-secondary hover:text-primary transition-colors">Destinations</a>
+                    <a href="personal_travel_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                    <a href="ai_travel_assistant.html" class="text-text-secondary hover:text-primary transition-colors">AI Assistant</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-primary hover:text-primary-600 transition-colors">Sign In</button>
+                    <button class="btn-primary">Get Started</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2" id="mobile-menu-btn">
+                    <svg class="h-6 w-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+                <a href="homepage_ai_travel_platform.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Home</a>
+                <a href="ai_trip_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary">AI Generator</a>
+                <a href="interactive_itinerary_builder.html" class="block px-3 py-2 text-primary font-medium">Itinerary Builder</a>
+                <a href="destination_explorer.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Destinations</a>
+                <a href="personal_travel_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Dashboard</a>
+                <a href="ai_travel_assistant.html" class="block px-3 py-2 text-text-secondary hover:text-primary">AI Assistant</a>
+                <div class="px-3 py-2 space-y-2">
+                    <button class="w-full text-left text-primary hover:text-primary-600">Sign In</button>
+                    <button class="w-full btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Trip Header Section -->
+    <section class="bg-gradient-to-r from-primary-50 to-accent-50 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                <!-- Trip Info -->
+                <div class="flex-1">
+                    <div class="flex items-center gap-4 mb-4">
+                        <h1 class="text-3xl font-bold text-text-primary">Tokyo Adventure</h1>
+                        <span class="px-3 py-1 bg-success text-white text-sm rounded-full">In Progress</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-6 text-text-secondary">
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span>March 15-22, 2025</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Tokyo, Japan</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                            </svg>
+                            <span>2 Travelers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button class="flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                        </svg>
+                        Share
+                    </button>
+                    <button class="flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Export
+                    </button>
+                    <button class="btn-primary">
+                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                        </svg>
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Builder Interface -->
+    <section class="flex-1 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex gap-8 h-screen max-h-[800px]">
+                <!-- Left Sidebar - Activity Library -->
+                <div class="w-80 bg-white rounded-xl shadow-custom overflow-hidden">
+                    <!-- Sidebar Header -->
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-xl font-bold text-text-primary mb-4">Activity Library</h2>
+                        <div class="relative">
+                            <input type="text" placeholder="Search activities..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                            <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Activity Categories -->
+                    <div class="flex-1 overflow-y-auto">
+                        <!-- Attractions Category -->
+                        <div class="p-4 border-b border-gray-100">
+                            <button class="flex items-center justify-between w-full text-left mb-3" onclick="toggleCategory('attractions')">
+                                <div class="flex items-center">
+                                    <svg class="h-5 w-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                    </svg>
+                                    <span class="font-semibold text-text-primary">Attractions</span>
+                                </div>
+                                <svg class="h-4 w-4 text-gray-400 transform transition-transform" id="attractions-arrow">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="space-y-2" id="attractions-list">
+                                <div class="activity-item p-3 bg-gray-50 rounded-lg cursor-move hover:bg-gray-100 transition-colors" draggable="true" data-activity="senso-ji">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Senso-ji Temple</h4>
+                                            <p class="text-sm text-text-secondary">Historic Buddhist temple</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-primary">2-3 hrs</div>
+                                            <div class="text-xs text-text-secondary">Free</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="activity-item p-3 bg-gray-50 rounded-lg cursor-move hover:bg-gray-100 transition-colors" draggable="true" data-activity="tokyo-tower">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Tokyo Tower</h4>
+                                            <p class="text-sm text-text-secondary">Iconic observation tower</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-primary">1-2 hrs</div>
+                                            <div class="text-xs text-text-secondary">¥1,200</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="activity-item p-3 bg-gray-50 rounded-lg cursor-move hover:bg-gray-100 transition-colors" draggable="true" data-activity="meiji-shrine">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Meiji Shrine</h4>
+                                            <p class="text-sm text-text-secondary">Peaceful Shinto shrine</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-primary">1-2 hrs</div>
+                                            <div class="text-xs text-text-secondary">Free</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Restaurants Category -->
+                        <div class="p-4 border-b border-gray-100">
+                            <button class="flex items-center justify-between w-full text-left mb-3" onclick="toggleCategory('restaurants')">
+                                <div class="flex items-center">
+                                    <svg class="h-5 w-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                    </svg>
+                                    <span class="font-semibold text-text-primary">Restaurants</span>
+                                </div>
+                                <svg class="h-4 w-4 text-gray-400 transform transition-transform rotate-180" id="restaurants-arrow">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="space-y-2" id="restaurants-list">
+                                <div class="activity-item p-3 bg-gray-50 rounded-lg cursor-move hover:bg-gray-100 transition-colors" draggable="true" data-activity="tsukiji-market">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Tsukiji Outer Market</h4>
+                                            <p class="text-sm text-text-secondary">Fresh sushi & street food</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-primary">2-3 hrs</div>
+                                            <div class="text-xs text-text-secondary">¥2,000</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="activity-item p-3 bg-gray-50 rounded-lg cursor-move hover:bg-gray-100 transition-colors" draggable="true" data-activity="ramen-yokocho">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Ramen Yokocho</h4>
+                                            <p class="text-sm text-text-secondary">Traditional ramen alley</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-primary">1 hr</div>
+                                            <div class="text-xs text-text-secondary">¥1,500</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Transportation Category -->
+                        <div class="p-4 border-b border-gray-100">
+                            <button class="flex items-center justify-between w-full text-left mb-3" onclick="toggleCategory('transport')">
+                                <div class="flex items-center">
+                                    <svg class="h-5 w-5 text-success mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                    </svg>
+                                    <span class="font-semibold text-text-primary">Transportation</span>
+                                </div>
+                                <svg class="h-4 w-4 text-gray-400 transform transition-transform rotate-180" id="transport-arrow">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="space-y-2" id="transport-list">
+                                <div class="activity-item p-3 bg-gray-50 rounded-lg cursor-move hover:bg-gray-100 transition-colors" draggable="true" data-activity="jr-pass">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">JR Pass</h4>
+                                            <p class="text-sm text-text-secondary">Unlimited train travel</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-primary">7 days</div>
+                                            <div class="text-xs text-text-secondary">¥29,650</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accommodations Category -->
+                        <div class="p-4">
+                            <button class="flex items-center justify-between w-full text-left mb-3" onclick="toggleCategory('hotels')">
+                                <div class="flex items-center">
+                                    <svg class="h-5 w-5 text-secondary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2v0"/>
+                                    </svg>
+                                    <span class="font-semibold text-text-primary">Hotels</span>
+                                </div>
+                                <svg class="h-4 w-4 text-gray-400 transform transition-transform rotate-180" id="hotels-arrow">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="space-y-2" id="hotels-list">
+                                <div class="activity-item p-3 bg-gray-50 rounded-lg cursor-move hover:bg-gray-100 transition-colors" draggable="true" data-activity="shibuya-hotel">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Shibuya Sky Hotel</h4>
+                                            <p class="text-sm text-text-secondary">Modern city center hotel</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-primary">7 nights</div>
+                                            <div class="text-xs text-text-secondary">¥15,000/night</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Timeline Area -->
+                <div class="flex-1 bg-white rounded-xl shadow-custom overflow-hidden">
+                    <!-- Timeline Header -->
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-xl font-bold text-text-primary">Trip Timeline</h2>
+                            <div class="flex items-center gap-4">
+                                <!-- View Toggle -->
+                                <div class="flex bg-gray-100 rounded-lg p-1">
+                                    <button class="px-3 py-1 bg-white rounded-md shadow-sm text-sm font-medium text-primary">Timeline</button>
+                                    <button class="px-3 py-1 text-sm font-medium text-gray-600 hover:text-primary">Calendar</button>
+                                </div>
+                                <!-- Zoom Controls -->
+                                <div class="flex items-center gap-2">
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7"/>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Budget & Weather Summary -->
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-primary-50 p-3 rounded-lg">
+                                <div class="text-sm text-primary-700 font-medium">Total Budget</div>
+                                <div class="text-lg font-bold text-primary">¥147,350</div>
+                                <div class="text-xs text-primary-600">¥52,650 remaining</div>
+                            </div>
+                            <div class="bg-success-50 p-3 rounded-lg">
+                                <div class="text-sm text-success-700 font-medium">Travel Time</div>
+                                <div class="text-lg font-bold text-success">4.5 hours</div>
+                                <div class="text-xs text-success-600">Between activities</div>
+                            </div>
+                            <div class="bg-accent-50 p-3 rounded-lg">
+                                <div class="text-sm text-accent-700 font-medium">Weather</div>
+                                <div class="text-lg font-bold text-accent">18°C</div>
+                                <div class="text-xs text-accent-600">Partly cloudy</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Content -->
+                    <div class="flex-1 overflow-y-auto p-6">
+                        <!-- Day 1 Timeline -->
+                        <div class="mb-8">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-4">1</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-text-primary">Day 1 - March 15, 2025</h3>
+                                    <p class="text-text-secondary">Arrival & Tokyo Exploration</p>
+                                </div>
+                            </div>
+
+                            <!-- Timeline Track -->
+                            <div class="ml-6 relative">
+                                <!-- Timeline Line -->
+                                <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+
+                                <!-- Activity Blocks -->
+                                <div class="space-y-4">
+                                    <!-- Morning Activity -->
+                                    <div class="activity-block relative bg-primary-50 border-l-4 border-primary p-4 rounded-r-lg ml-4 cursor-move" draggable="true">
+                                        <div class="absolute -left-6 top-4 w-3 h-3 bg-primary rounded-full border-2 border-white"></div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex-1">
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <span class="text-sm font-medium text-primary">09:00 - 12:00</span>
+                                                    <span class="px-2 py-1 bg-primary text-white text-xs rounded-full">3 hours</span>
+                                                </div>
+                                                <h4 class="font-semibold text-text-primary">Tsukiji Outer Market Tour</h4>
+                                                <p class="text-sm text-text-secondary">Fresh sushi breakfast & market exploration</p>
+                                                <div class="flex items-center gap-4 mt-2 text-xs text-text-secondary">
+                                                    <span>📍 Tsukiji, Tokyo</span>
+                                                    <span>💰 ¥2,000</span>
+                                                    <span>🌤️ 16°C</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button class="p-1 hover:bg-primary-100 rounded transition-colors">
+                                                    <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="p-1 hover:bg-red-100 rounded transition-colors">
+                                                    <svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Afternoon Activity -->
+                                    <div class="activity-block relative bg-accent-50 border-l-4 border-accent p-4 rounded-r-lg ml-4 cursor-move" draggable="true">
+                                        <div class="absolute -left-6 top-4 w-3 h-3 bg-accent rounded-full border-2 border-white"></div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex-1">
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <span class="text-sm font-medium text-accent">14:00 - 17:00</span>
+                                                    <span class="px-2 py-1 bg-accent text-white text-xs rounded-full">3 hours</span>
+                                                </div>
+                                                <h4 class="font-semibold text-text-primary">Senso-ji Temple & Asakusa</h4>
+                                                <p class="text-sm text-text-secondary">Historic temple visit & traditional shopping</p>
+                                                <div class="flex items-center gap-4 mt-2 text-xs text-text-secondary">
+                                                    <span>📍 Asakusa, Tokyo</span>
+                                                    <span>💰 Free</span>
+                                                    <span>🌤️ 18°C</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button class="p-1 hover:bg-accent-100 rounded transition-colors">
+                                                    <svg class="h-4 w-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="p-1 hover:bg-red-100 rounded transition-colors">
+                                                    <svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Evening Activity -->
+                                    <div class="activity-block relative bg-success-50 border-l-4 border-success p-4 rounded-r-lg ml-4 cursor-move" draggable="true">
+                                        <div class="absolute -left-6 top-4 w-3 h-3 bg-success rounded-full border-2 border-white"></div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex-1">
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <span class="text-sm font-medium text-success">19:00 - 22:00</span>
+                                                    <span class="px-2 py-1 bg-success text-white text-xs rounded-full">3 hours</span>
+                                                </div>
+                                                <h4 class="font-semibold text-text-primary">Shibuya Crossing & Dinner</h4>
+                                                <p class="text-sm text-text-secondary">Iconic crossing experience & izakaya dining</p>
+                                                <div class="flex items-center gap-4 mt-2 text-xs text-text-secondary">
+                                                    <span>📍 Shibuya, Tokyo</span>
+                                                    <span>💰 ¥3,500</span>
+                                                    <span>🌙 15°C</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button class="p-1 hover:bg-success-100 rounded transition-colors">
+                                                    <svg class="h-4 w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="p-1 hover:bg-red-100 rounded transition-colors">
+                                                    <svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Day 2 Timeline -->
+                        <div class="mb-8">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-text-primary">Day 2 - March 16, 2025</h3>
+                                    <p class="text-text-secondary">Cultural Immersion</p>
+                                </div>
+                            </div>
+
+                            <!-- Timeline Track -->
+                            <div class="ml-6 relative">
+                                <!-- Timeline Line -->
+                                <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+
+                                <!-- Drop Zone -->
+                                <div class="drop-zone min-h-[100px] border-2 border-dashed border-gray-300 rounded-lg ml-4 flex items-center justify-center text-gray-500 hover:border-primary hover:bg-primary-50 transition-colors">
+                                    <div class="text-center">
+                                        <svg class="h-8 w-8 mx-auto mb-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                        </svg>
+                                        <p class="text-sm">Drag activities here to add to Day 2</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add Day Button -->
+                        <div class="text-center">
+                            <button class="flex items-center justify-center w-full py-4 border-2 border-dashed border-gray-300 rounded-lg text-gray-500 hover:border-primary hover:text-primary hover:bg-primary-50 transition-colors">
+                                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Add New Day
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar - Details & Collaboration -->
+                <div class="w-80 bg-white rounded-xl shadow-custom overflow-hidden">
+                    <!-- Collaboration Header -->
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Collaboration</h3>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="flex -space-x-2">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Sarah" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Mike" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            </div>
+                            <button class="w-8 h-8 rounded-full border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 hover:border-primary hover:text-primary transition-colors">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center text-sm text-text-secondary">
+                            <div class="w-2 h-2 bg-success rounded-full mr-2"></div>
+                            <span>2 people editing</span>
+                        </div>
+                    </div>
+
+                    <!-- Activity Details -->
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Activity Details</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-text-primary mb-2">Tsukiji Outer Market Tour</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-text-secondary">Duration:</span>
+                                        <span class="text-text-primary">3 hours</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-text-secondary">Cost:</span>
+                                        <span class="text-text-primary">¥2,000</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-text-secondary">Weather:</span>
+                                        <span class="text-text-primary">16°C, Cloudy</span>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <p class="text-sm text-text-secondary">Experience the bustling atmosphere of Tokyo's famous fish market with fresh sushi breakfast and local street food.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comments Section -->
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Comments</h3>
+                        <div class="space-y-3 mb-4">
+                            <div class="flex gap-3">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Sarah" class="w-6 h-6 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <div class="bg-gray-50 p-3 rounded-lg">
+                                        <p class="text-sm text-text-primary">Should we book the sushi class in advance?</p>
+                                    </div>
+                                    <div class="text-xs text-text-secondary mt-1">Sarah • 2 min ago</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Mike" class="w-6 h-6 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <div class="bg-primary-50 p-3 rounded-lg">
+                                        <p class="text-sm text-text-primary">Good idea! I'll check availability and book it.</p>
+                                    </div>
+                                    <div class="text-xs text-text-secondary mt-1">Mike • 1 min ago</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Add a comment..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                            <button class="p-2 bg-primary text-white rounded-lg hover:bg-primary-600 transition-colors">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Plan B Options -->
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Plan B Options</h3>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-warning-50 border border-warning-200 rounded-lg">
+                                <h4 class="font-medium text-warning-800 mb-1">Rainy Day Alternative</h4>
+                                <p class="text-sm text-warning-700">Tokyo National Museum</p>
+                                <div class="text-xs text-warning-600 mt-1">Indoor cultural experience</div>
+                            </div>
+                            <div class="p-3 bg-accent-50 border border-accent-200 rounded-lg">
+                                <h4 class="font-medium text-accent-800 mb-1">Budget Option</h4>
+                                <p class="text-sm text-accent-700">Free walking tour of Asakusa</p>
+                                <div class="text-xs text-accent-600 mt-1">Save ¥2,000 per person</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-accent mr-2" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L20.5 10.5L30 12L22 20L24 30L16 25L8 30L10 20L2 12L11.5 10.5L16 2Z"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-bold">TripCraft AI</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Your intelligent travel companion that learns and adapts to create perfect personalized adventures.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="ai_trip_generator.html" class="hover:text-white transition-colors">AI Trip Generator</a></li>
+                        <li><a href="interactive_itinerary_builder.html" class="hover:text-white transition-colors">Itinerary Builder</a></li>
+                        <li><a href="destination_explorer.html" class="hover:text-white transition-colors">Destination Explorer</a></li>
+                        <li><a href="personal_travel_dashboard.html" class="hover:text-white transition-colors">Travel Dashboard</a></li>
+                        <li><a href="ai_travel_assistant.html" class="hover:text-white transition-colors">AI Assistant</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Partners</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 TripCraft AI. All rights reserved.
+                </p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <span class="text-gray-400 text-sm">Made with</span>
+                    <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-gray-400 text-sm">for travelers</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Category toggle functionality
+        function toggleCategory(category) {
+            const list = document.getElementById(category + '-list');
+            const arrow = document.getElementById(category + '-arrow');
+            
+            list.classList.toggle('hidden');
+            arrow.classList.toggle('rotate-180');
+        }
+
+        // Drag and Drop functionality
+        let draggedElement = null;
+
+        // Add drag event listeners to activity items
+        document.querySelectorAll('.activity-item').forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                e.dataTransfer.effectAllowed = 'move';
+                this.style.opacity = '0.5';
+            });
+
+            item.addEventListener('dragend', function(e) {
+                this.style.opacity = '1';
+                draggedElement = null;
+            });
+        });
+
+        // Add drag event listeners to activity blocks
+        document.querySelectorAll('.activity-block').forEach(block => {
+            block.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                e.dataTransfer.effectAllowed = 'move';
+                this.style.opacity = '0.5';
+            });
+
+            block.addEventListener('dragend', function(e) {
+                this.style.opacity = '1';
+                draggedElement = null;
+            });
+        });
+
+        // Add drop event listeners to drop zones
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                this.classList.add('border-primary', 'bg-primary-50');
+            });
+
+            zone.addEventListener('dragleave', function(e) {
+                this.classList.remove('border-primary', 'bg-primary-50');
+            });
+
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('border-primary', 'bg-primary-50');
+                
+                if (draggedElement) {
+                    // Create new activity block
+                    const newBlock = createActivityBlock(draggedElement);
+                    this.parentNode.replaceChild(newBlock, this);
+                }
+            });
+        });
+
+        // Create activity block from dragged item
+        function createActivityBlock(draggedItem) {
+            const activityData = draggedItem.dataset.activity;
+            const activityName = draggedItem.querySelector('h4').textContent;
+            const activityDesc = draggedItem.querySelector('p').textContent;
+            
+            const colors = ['primary', 'accent', 'success', 'secondary'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const blockHTML = `
+                <div class="activity-block relative bg-${randomColor}-50 border-l-4 border-${randomColor} p-4 rounded-r-lg ml-4 cursor-move" draggable="true">
+                    <div class="absolute -left-6 top-4 w-3 h-3 bg-${randomColor} rounded-full border-2 border-white"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-sm font-medium text-${randomColor}">10:00 - 12:00</span>
+                                <span class="px-2 py-1 bg-${randomColor} text-white text-xs rounded-full">2 hours</span>
+                            </div>
+                            <h4 class="font-semibold text-text-primary">${activityName}</h4>
+                            <p class="text-sm text-text-secondary">${activityDesc}</p>
+                            <div class="flex items-center gap-4 mt-2 text-xs text-text-secondary">
+                                <span>📍 Tokyo, Japan</span>
+                                <span>💰 ¥1,000</span>
+                                <span>🌤️ 18°C</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="p-1 hover:bg-${randomColor}-100 rounded transition-colors">
+                                <svg class="h-4 w-4 text-${randomColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                            <button class="p-1 hover:bg-red-100 rounded transition-colors">
+                                <svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const div = document.createElement('div');
+            div.innerHTML = blockHTML;
+            const newBlock = div.firstElementChild;
+            
+            // Add drag functionality to new block
+            newBlock.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                e.dataTransfer.effectAllowed = 'move';
+                this.style.opacity = '0.5';
+            });
+
+            newBlock.addEventListener('dragend', function(e) {
+                this.style.opacity = '1';
+                draggedElement = null;
+            });
+            
+            return newBlock;
+        }
+
+        // Initialize categories as expanded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Keep restaurants expanded by default
+            const restaurantsList = document.getElementById('restaurants-list');
+            const restaurantsArrow = document.getElementById('restaurants-arrow');
+            restaurantsList.classList.remove('hidden');
+            restaurantsArrow.classList.add('rotate-180');
+
+            // Keep transport expanded by default
+            const transportList = document.getElementById('transport-list');
+            const transportArrow = document.getElementById('transport-arrow');
+            transportList.classList.remove('hidden');
+            transportArrow.classList.add('rotate-180');
+
+            // Keep hotels expanded by default
+            const hotelsList = document.getElementById('hotels-list');
+            const hotelsArrow = document.getElementById('hotels-arrow');
+            hotelsList.classList.remove('hidden');
+            hotelsArrow.classList.add('rotate-180');
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
